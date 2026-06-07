@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NovaCart | CMS Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="admin">
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Home">
+      <span class="brand-mark">N</span>
+      <span data-site-content="brandName">NovaCart</span>
+    </a>
+    <nav class="nav-actions" aria-label="Primary navigation">
+      <a class="nav-link" href="index.html" data-ui-text="navHome">Home</a>
+      <a class="nav-link" href="products.html" data-ui-text="navProducts">Products</a>
+      <a class="nav-link" href="cart.html" data-ui-text="navCart">Cart</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="keyGate" class="gate-section">
+      <div class="gate-card">
+        <p class="eyebrow">Protected CMS</p>
+        <h1>Seller Studio</h1>
+        <p>Enter the developer key to edit every visible part of the website.</p>
+        <form id="keyForm" class="key-form">
+          <label class="sr-only" for="developerKey">Developer key</label>
+          <input id="developerKey" type="password" placeholder="Developer key" autocomplete="off">
+          <button class="button button-primary" type="submit">Enter</button>
+        </form>
+        <p id="keyError" class="form-error" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section id="cmsPanel" class="cms-panel hidden">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">LocalStorage CMS</p>
+          <h1>Seller Studio</h1>
+        </div>
+        <a class="button button-secondary" href="index.html">Preview Store</a>
+      </div>
+
+      <div class="cms-shell">
+        <aside class="cms-tabs glass-panel" aria-label="CMS sections">
+          <button class="cms-tab active" type="button" data-tab="content">Homepage</button>
+          <button class="cms-tab" type="button" data-tab="products">Products</button>
+          <button class="cms-tab" type="button" data-tab="categories">Categories</button>
+          <button class="cms-tab" type="button" data-tab="ui">UI Text</button>
+          <button class="cms-tab" type="button" data-tab="settings">Settings</button>
+          <button class="cms-tab" type="button" data-tab="orders">Orders</button>
+        </aside>
+
+        <div class="cms-workspace">
+          <section class="cms-section glass-panel active" data-panel="content">
+            <div class="form-title-row">
+              <div>
+                <p class="eyebrow">Homepage content</p>
+                <h2>Editable Copy</h2>
+              </div>
+              <span class="count-pill">Auto-save</span>
+            </div>
+            <form id="contentForm" class="cms-form two-column-form"></form>
+          </section>
+
+          <section class="cms-section glass-panel" data-panel="products">
+            <div class="form-title-row">
+              <div>
+                <p class="eyebrow">Inventory</p>
+                <h2 id="productFormTitle">Add Product</h2>
+              </div>
+              <button id="cancelProductEdit" class="text-button hidden" type="button">Cancel Edit</button>
+            </div>
+            <form id="productForm" class="cms-form product-editor">
+              <input id="productId" type="hidden">
+              <label for="productImage">Image URL</label>
+              <input id="productImage" type="url" required>
+              <label for="productTitle">Title</label>
+              <input id="productTitle" type="text" required>
+              <label for="productDescription">Description</label>
+              <textarea id="productDescription" rows="4" required></textarea>
+              <label for="productPrice">Price</label>
+              <input id="productPrice" type="number" min="0" step="0.01" required>
+              <label for="productCategory">Category</label>
+              <select id="productCategory" required></select>
+              <button id="saveProductButton" class="button button-primary full-button" type="submit">Add Product</button>
+            </form>
+            <div class="divider"></div>
+            <div id="cmsProductList" class="admin-product-list"></div>
+          </section>
+
+          <section class="cms-section glass-panel" data-panel="categories">
+            <div class="form-title-row">
+              <div>
+                <p class="eyebrow">Taxonomy</p>
+                <h2>Categories</h2>
+              </div>
+            </div>
+            <form id="categoryForm" class="inline-form">
+              <label class="sr-only" for="categoryName">Category name</label>
+              <input id="categoryName" type="text" placeholder="New category" required>
+              <button class="button button-primary" type="submit">Add Category</button>
+            </form>
+            <div id="categoryList" class="category-admin-list"></div>
+          </section>
+
+          <section class="cms-section glass-panel" data-panel="ui">
+            <div class="form-title-row">
+              <div>
+                <p class="eyebrow">Interface copy</p>
+                <h2>Buttons, Cart, Checkout</h2>
+              </div>
+              <span class="count-pill">Auto-save</span>
+            </div>
+            <form id="uiTextForm" class="cms-form two-column-form"></form>
+          </section>
+
+          <section class="cms-section glass-panel" data-panel="settings">
+            <div class="form-title-row">
+              <div>
+                <p class="eyebrow">Theme</p>
+                <h2>Global Settings</h2>
+              </div>
+              <span class="count-pill">Live theme</span>
+            </div>
+            <form id="settingsForm" class="cms-form two-column-form">
+              <label class="toggle-row">
+                <input id="themeMode" type="checkbox">
+                <span>Light mode</span>
+              </label>
+              <label for="backgroundColor">Background color</label>
+              <input id="backgroundColor" type="color">
+              <label for="cardColor">Card color</label>
+              <input id="cardColor" type="color">
+              <label for="accentColor">Accent color</label>
+              <input id="accentColor" type="color">
+              <label for="secondaryAccent">Secondary accent</label>
+              <input id="secondaryAccent" type="color">
+              <label for="textColor">Text color</label>
+              <input id="textColor" type="color">
+            </form>
+          </section>
+
+          <section class="cms-section glass-panel" data-panel="orders">
+            <div class="form-title-row">
+              <div>
+                <p class="eyebrow">Cash on delivery</p>
+                <h2>Saved Orders</h2>
+              </div>
+              <button id="clearOrders" class="text-button" type="button">Clear Orders</button>
+            </div>
+            <div id="ordersList" class="orders-list"></div>
+          </section>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="cms.js"></script>
+</body>
+</html>
